@@ -1,0 +1,47 @@
+{% extends "network/layout.html" %}
+{% load static %}
+
+{% block body %}
+    <div id="addPost" class="card mt-3 ml-3 mr-3">
+        <div class="card-body">
+        {% if user.is_authenticated %}
+        <form style="margin: 0; padding: 0;">
+            {% csrf_token %}
+            <h5 class="form-group">New Post</h5>
+            <textarea class="form-control" name="content" id="content" maxlength="200" rows="3" cols="50" required></textarea>
+            <input type="button" class="btn btn-primary inline" id="submit1" value="Submit">
+            
+        </form>
+        {% endif %}
+        </div>
+    </div>
+
+    <div id="posts_view">
+    </div>
+    
+    <div id="profile_view">
+    </div>
+
+    <nav id="pagination1" aria-label="Post pages">
+        <ul class="pagination">
+            <li class="page-item disabled">
+                <a id="previous" class="page-link" href="#" tabindex="-1" aria-disabled="true">
+                    Previous
+                </a>
+            </li>
+            <li class="page-item"><a class="page-link" href="#">1</a></li>
+            <li class="page-item"><a class="page-link" href="#">2</a></li>
+            <li class="page-item"><a class="page-link" href="#">3</a></li>
+            <li class="page-item">
+                <a id="next" class="page-link" href="#">
+                    Next
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+{% endblock %}
+
+{% block script %}
+    <script src="{% static 'network/posts.js' %}"></script>
+{% endblock %}
